@@ -114,13 +114,16 @@ input, select { min-height: 48px; width: 100%; padding: 0 0.9rem; border: 1px so
 .notice { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.25rem 1.25rem; background: var(--highlight); }
 
 /* Inicio */
-.home { display: grid; gap: 4.5rem; max-width: 1100px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; overflow-x: clip; }
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding: 1rem 0; margin-bottom: -4.5rem; position: relative; z-index: 1; }
+.home { --gutter: clamp(1rem, 4vw, 2.5rem); display: grid; grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, 1100px) minmax(var(--gutter), 1fr); row-gap: 4.5rem; padding-bottom: 4rem; }
+.home > * { grid-column: 2; min-width: 0; }
+.home > .today { grid-column: 1 / -1; grid-row: 1; }
+.home > .top { grid-row: 1; align-self: start; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding: 1rem 0; position: relative; z-index: 1; }
 .brand { font-size: 1.5rem; font-weight: 600; color: var(--link); }
 .top .link { margin-left: auto; }
-.today { position: relative; min-height: min(78vh, 680px); margin: 0 calc(50% - 50vw); display: grid; align-items: center; background: linear-gradient(var(--sky-top), var(--sky-low) 70%, var(--bg)); }
+.today { position: relative; min-height: min(78vh, 680px); display: grid; align-items: center; background: linear-gradient(var(--sky-top), var(--sky-low) 70%, var(--bg)); }
 .today .orb { position: absolute; inset: 0; mask-image: linear-gradient(#000 75%, transparent); }
-.today-text { position: relative; display: grid; gap: 1.5rem; justify-items: start; width: min(1100px, 100% - 2 * clamp(1rem, 4vw, 2.5rem)); margin: 0 auto; }
+.today-text { position: relative; display: grid; gap: 1.5rem; justify-items: start; width: min(1100px, 100% - 2 * var(--gutter)); margin: 0 auto; }
 .today-text h1 { font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); line-height: 1.02; max-width: 9.5em; letter-spacing: -0.03em; }
 .today-text .lead { max-width: 34ch; color: var(--soft); }
 .week { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem 3rem; }
@@ -203,7 +206,7 @@ progress::-moz-progress-bar { background: var(--accent); }
   .tutor-orb { grid-row: 1 / 4; height: 110px; margin: 0; align-self: center; }
   .tutor p { margin: 0 0 0.75rem; }
   .stage { position: relative; height: 38vh; min-height: 240px; } .stage-name { bottom: 0.75rem; }
-  .today { min-height: 640px; align-items: end; padding-bottom: 2.5rem; }
+  .today { min-height: 720px; align-items: end; padding-bottom: 2.5rem; }
   .week { grid-template-columns: 1fr; gap: 1.25rem; }
   .top .link { margin-left: 0; }
   .tiles { grid-template-columns: 1fr; }
