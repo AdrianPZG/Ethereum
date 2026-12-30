@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar } from '../components/Avatar';
+import { TutorOrb } from '../components/TutorOrb';
 import { GOALS, type GoalId } from '../data/goals';
 import { LEVEL_INFO, type Level } from '../data/levels';
 import { PLACEMENT_ITEMS } from '../data/placement';
@@ -36,7 +36,7 @@ export function Onboarding({ firstName, onDone }: { firstName: string; onDone(pr
 function Shell({ tutor, title, speaking, children }: { tutor: TutorId; title: string; speaking?: boolean; children: React.ReactNode }) {
   return (
     <main className="onboard">
-      <div className="onboard-stage"><Avatar id={tutor} mood={speaking ? 'speaking' : 'idle'} /></div>
+      <div className="onboard-stage"><TutorOrb id={tutor} mood={speaking ? 'speaking' : 'idle'} ribbons /></div>
       <section className="onboard-body"><h1>{title}</h1>{children}</section>
     </main>
   );
@@ -113,8 +113,8 @@ function ChooseTutor({ level, firstName, onDone }: { level: Level; firstName: st
       <p className="lead">{info.can} Elige con quién quieres practicar; toca a cada tutor para oír su acento.</p>
       <div className="tutor-row" role="radiogroup" aria-label="Tu tutor">
         {TUTORS.map((t) => (
-          <button key={t.id} role="radio" aria-checked={tutor === t.id} className={`tutor tutor-${t.id}`} onClick={() => choose(t.id)}>
-            <Avatar id={t.id} mood={talking === t.id ? 'speaking' : tutor === t.id ? 'happy' : 'idle'} />
+          <button key={t.id} role="radio" aria-checked={tutor === t.id} className="tutor" onClick={() => choose(t.id)}>
+            <div className="tutor-orb"><TutorOrb id={t.id} mood={talking === t.id ? 'speaking' : tutor === t.id ? 'happy' : 'idle'} /></div>
             <strong>{t.name}</strong><span>{t.accent}</span><p>{t.about}</p>
           </button>
         ))}
