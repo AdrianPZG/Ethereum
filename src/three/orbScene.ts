@@ -121,7 +121,7 @@ export function createOrbScene(container: HTMLElement, id: TutorId, opts: { stil
     // Cabe completa aunque el espacio sea más alto que ancho.
     camera.position.z = 6.2 / Math.min(1, camera.aspect);
     // En el inicio la voz va a la derecha del texto, o arriba si la pantalla es angosta.
-    const [x, y] = !opts.hero ? [0.5, 0.5] : w > 800 ? [0.73, 0.5] : [0.5, 0.29];
+    const [x, y] = !opts.hero ? [0.5, 0.5] : w > 800 ? [0.73, 0.5] : [0.5, 0.36];
     if (opts.hero && w <= 800) camera.position.z = 12;
     camera.setViewOffset(w, h, (0.5 - x) * w, (0.5 - y) * h, w, h);
     camera.updateProjectionMatrix();
