@@ -1,5 +1,5 @@
-import { Avatar } from '../components/Avatar';
 import { Scene } from '../components/Scene';
+import { TutorOrb } from '../components/TutorOrb';
 import { GOALS } from '../data/goals';
 import { LEVEL_INFO } from '../data/levels';
 import { type Scenario, scenariosFor } from '../data/scenarios';
@@ -36,11 +36,10 @@ export function Home({ saved, contact, onStart, onReset, onLeave }: {
       </header>
 
       <section className="today">
-        <Scene id={next.scene} />
-        <Avatar id={tutor.id} mood={doneToday ? 'happy' : 'idle'} />
-        <div className="today-card">
-          <h1>{doneToday ? `Ya hablaste hoy, ${profile.name}` : `Hola, ${profile.name}. Hoy toca hablar.`}</h1>
-          <p>{next.title}, con {tutor.name}.</p>
+        <TutorOrb id={tutor.id} mood={doneToday ? 'happy' : 'idle'} ribbons hero />
+        <div className="today-text">
+          <h1>{doneToday ? `Ya hablaste hoy, ${profile.name}.` : `Hola, ${profile.name}. Hoy toca hablar.`}</h1>
+          <p className="lead">{next.title}. {tutor.name} te espera con {next.phrases.length} frases y una conversación.</p>
           <button className="btn btn-main" onClick={() => onStart(next)}>{doneToday ? 'Otra conversación' : 'Empezar'}</button>
         </div>
       </section>

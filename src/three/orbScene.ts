@@ -75,7 +75,7 @@ function body(id: TutorId): { base: Float32Array; dir: Float32Array } {
   return { base, dir };
 }
 
-export function createOrbScene(container: HTMLElement, id: TutorId, opts: { still: boolean; ribbons: boolean }): OrbScene {
+export function createOrbScene(container: HTMLElement, id: TutorId, opts: { still: boolean; ribbons: boolean; hero: boolean }): OrbScene {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   container.append(renderer.domElement);
@@ -87,7 +87,7 @@ export function createOrbScene(container: HTMLElement, id: TutorId, opts: { stil
   scene.add(key);
   const camera = new PerspectiveCamera(30, 1, 0.1, 20);
   const ribbons = opts.ribbons ? createRibbons() : null;
-  if (ribbons) { ribbons.focus.set(0.5, 0.55); scene.add(ribbons.mesh); }
+  if (ribbons) scene.add(ribbons.mesh);
 
   const colorA = new Color();
   const colorB = new Color();
@@ -125,7 +125,12 @@ export function createOrbScene(container: HTMLElement, id: TutorId, opts: { stil
     camera.aspect = w / h;
     // Cabe completa aunque el espacio sea más alto que ancho.
     camera.position.z = 5.6 / Math.min(1, camera.aspect);
+    // En el inicio la voz va a la derecha del texto, o arriba si la pantalla es angosta.
+    const [x, y] = !opts.hero ? [0.5, 0.5] : w > 800 ? [0.73, 0.5] : [0.5, 0.29];
+    if (opts.hero && w <= 800) camera.position.z = 11;
+    camera.setViewOffset(w, h, (0.5 - x) * w, (0.5 - y) * h, w, h);
     camera.updateProjectionMatrix();
+    ribbons?.focus.set(x, 1 - y);
     ribbons?.resize(w, h);
     render();
   };
