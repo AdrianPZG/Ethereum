@@ -9,14 +9,18 @@
 export const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
 function pickVoice(lang: string, female: boolean): SpeechSynthesisVoice | undefined {
-  const english = speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-').startsWith('en'));
+  const base = lang.split('-')[0];
+  const voices = speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-').split('-')[0] === base);
   const names = female
     ? /female|aria|jenny|zira|samantha|libby|sonia|hazel|natasha|catherine|karen|susan/i
     : /\bmale|guy|david|mark|ryan|george|daniel|thomas/i;
   const score = (v: SpeechSynthesisVoice) =>
     (v.lang.replace('_', '-') === lang ? 4 : 0) + (names.test(v.name) ? 2 : 0) + (/natural|online|google/i.test(v.name) ? 1 : 0);
-  return english.sort((a, b) => score(b) - score(a))[0];
+  return voices.sort((a, b) => score(b) - score(a))[0];
 }
+
+/** Si este equipo tiene una voz para ese idioma. Evita leer japonés con acento español. */
+export const hasVoice = (lang: string) => canSpeak && Boolean(pickVoice(lang, true));
 
 /** Dice el texto y resuelve al terminar. Nunca se queda colgada aunque falle la voz. */
 export function speak(text: string, opts: { lang: string; female: boolean; rate?: number }): Promise<void> {

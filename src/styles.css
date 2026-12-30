@@ -80,8 +80,7 @@ input, select { min-height: 48px; width: 100%; padding: 0 0.9rem; border: 1px so
 .is-ready .voice-canvas { opacity: 1; }
 .voice-flat { position: absolute; inset: 0; display: grid; place-content: center; font: 750 clamp(3rem, 9vw, 7rem)/1 var(--display); color: var(--soft); }
 .voice-flat b { color: var(--link); }
-.hear { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); min-height: 48px; padding: 0 1.4rem; border: 0; border-radius: 24px; background: var(--surface); }
-.hear:hover { background: var(--air); }
+.greeting { position: absolute; left: 0; right: 0; bottom: 1.75rem; display: flex; justify-content: center; align-items: center; gap: 1rem; min-height: 44px; }
 .entry-form { position: relative; align-self: center; display: grid; gap: 1.4rem; margin: 1.5rem; padding: 2.25rem; border-radius: 24px; background: var(--surface); }
 .entry-form h1 { font-size: 2.1rem; }
 .entry-form .btn { width: 100%; }
@@ -192,7 +191,7 @@ progress::-moz-progress-bar { background: var(--accent); }
   .entry-form { position: relative; align-self: start; margin: 0; padding: 1.75rem 1.25rem 2.5rem; border-radius: 24px 24px 0 0; min-height: 60svh; align-content: start; }
   .entry-form h1 { font-size: 1.75rem; }
   .voice-canvas { inset: 0 0 -28px; }
-  .hear { bottom: 0.9rem; min-height: 44px; }
+  .greeting { bottom: 0.6rem; }
   .tutor-row { grid-template-columns: 1fr; }
   .tutor { grid-template-columns: 110px 1fr; column-gap: 1rem; padding: 0.75rem 1rem 0; }
   .tutor .avatar { grid-row: 1 / 4; margin: 0; align-self: end; }

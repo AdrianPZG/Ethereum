@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { canSpeak, speak } from '../lib/speech';
+import { hasVoice, speak } from '../lib/speech';
 import { GREETINGS } from '../data/greetings';
 import type { VoiceScene } from '../three/voiceScene';
 
@@ -33,8 +33,11 @@ export function VoiceStage() {
     <div className={`voice-stage is-${state}`}>
       <div className="voice-canvas" ref={box} aria-hidden="true" />
       {state === 'flat' && <p className="voice-flat" aria-hidden="true">{greeting.word}</p>}
-      {state !== 'loading' && canSpeak && (
-        <button className="hear" onClick={hear}>Oír <b lang={greeting.lang}>{greeting.word}</b></button>
+      {state !== 'loading' && (
+        <p className="greeting">
+          <span>En {greeting.language}</span>
+          {hasVoice(greeting.lang) && <button className="link" onClick={hear}>Escuchar</button>}
+        </p>
       )}
     </div>
   );
