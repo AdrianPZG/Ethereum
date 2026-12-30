@@ -35,8 +35,9 @@ npm run build    revisa los tipos y genera la versión final en dist
 | `src/lib/placement.ts` | Prueba de nivel adaptativa |
 | `src/lib/auth.ts` | Cuentas: Google y teléfono. Cómo conectarlo: [docs/login.md](docs/login.md) |
 | `src/lib/store.ts` | Lo que se guarda, incluido el registro de cada intento |
-| `src/three/` | Escena 3D de la entrada, con three.js |
+| `src/three/` | Escenas 3D con three.js: entrada (`voiceScene`), tutores (`orbScene`) y estelas de luz (`ribbons`) |
 | `src/data/scenarios.ts` | Conversaciones. Para agregar una, copia otra y cambia los textos |
+| `src/data/greetings.ts` | Saludos de la entrada. Para agregar un idioma basta una línea |
 | `src/data/placement.ts` | Preguntas de la prueba de nivel |
 
 El plan y las decisiones están en [docs/plan.md](docs/plan.md).

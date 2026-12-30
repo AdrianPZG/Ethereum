@@ -14,12 +14,18 @@ Hablar es el centro. Todo lo demás (vocabulario, gramática, juegos) sirve para
 
 **Registrar desde el primer día.** Cada palabra dicha y cada error se guarda con el mismo formato. Sin esos datos no habría nada con qué entrenar después.
 
-**El 3D explica la app.** En la entrada, una palabra en español se vuelve onda de sonido y se rearma en inglés. El color también dice algo: azul es español, amarillo es inglés. Si una animación no ayuda a entender qué pasa, sobra.
+**Todo está hecho de esferas.** Los saludos de la entrada, los tutores, la racha y los iconos son el mismo material. Así la app se reconoce sin necesitar mascotas ni dibujos.
+
+**El 3D explica la app.** En la entrada, un saludo se vuelve onda de sonido y se rearma en otro idioma. Los tutores no tienen cara: vibran al hablar y se recogen cuando te escuchan. Si una animación no ayuda a entender qué pasa, sobra.
+
+**Dos ambientes.** Morado casi negro de noche y lila claro de día, según el sistema. Los colores viven al inicio de `src/styles.css`.
 
 **Que corra en cualquier laptop.** El movimiento se calcula en la tarjeta gráfica, la escena baja su resolución si va lenta, se detiene al cambiar de pestaña y queda fija para quien pidió menos movimiento en su sistema.
 
 ## Límites conocidos
 
+- El ritmo con que vibra un tutor es simulado: el navegador no entrega el volumen de su voz.
+- En la entrada, los saludos se escuchan solo si el equipo tiene una voz de ese idioma.
 - El reconocedor del navegador entrega texto, no sonidos. A veces "arregla" una palabra mal pronunciada, y entonces la app no se entera. Se resuelve en la etapa 3.
 - El corrector tiene unas 25 reglas. Que no marque nada no significa que la frase sea perfecta.
 - Las conversaciones siguen un guion: tú respondes libre, pero el tutor no reacciona a tus detalles. Se resuelve en la etapa 2.
