@@ -25,8 +25,8 @@ const HOLD_EN = 2.8;
 const MORPH = 1.9;
 
 const THEMES = {
-  light: { fog: '#c9d3ff', es: '#9a4fd0', en: '#e58ad9', sea: '#8f9ffb', env: 1.15, key: 1.6 },
-  dark: { fog: '#2d2380', es: '#a66bff', en: '#f0a9ec', sea: '#5546dc', env: 0.95, key: 1.3 },
+  light: { fog: '#e8c8ec', es: '#9a4fd0', en: '#e58ad9', sea: '#c79ae0', env: 1.15, key: 1.6 },
+  dark: { fog: '#1a0a2c', es: '#a66bff', en: '#f0a9ec', sea: '#4a1f7a', env: 0.95, key: 1.3 },
 };
 
 const MORPH_VERTEX = /* glsl */ `
@@ -106,15 +106,15 @@ function studioLight(renderer: WebGLRenderer): Texture {
     mesh.scale.set(...scale);
     room.add(mesh);
   };
-  add('#6c6fd8', 0.55, [0, 0, 0], [20, 20, 20]);
+  add('#7a4fb0', 0.45, [0, 0, 0], [20, 20, 20]);
   const lamp = (...args: Parameters<typeof add>) => {
     add(...args);
     ((room.children.at(-1) as Mesh).material as MeshBasicMaterial).side = 0;
   };
   lamp('#ffffff', 9, [-3, 8, 4], [6, 0.2, 4]);
-  lamp('#ffd9a0', 5, [8, 2, 3], [0.2, 5, 4]);
-  lamp('#ff8fc4', 3.5, [-8, -1, 2], [0.2, 4, 5]);
-  lamp('#8fd0ff', 4, [2, 1, -8], [8, 3, 0.2]);
+  lamp('#ffc4e8', 5, [8, 2, 3], [0.2, 5, 4]);
+  lamp('#b070ff', 4.5, [-8, -1, 2], [0.2, 4, 5]);
+  lamp('#9fa8ff', 4, [2, 1, -8], [8, 3, 0.2]);
   const pmrem = new PMREMGenerator(renderer);
   const texture = pmrem.fromScene(room, 0.03).texture;
   pmrem.dispose();
