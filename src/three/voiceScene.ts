@@ -1,6 +1,6 @@
 /**
- * Escena de entrada: una palabra en español se deshace en una onda de sonido y se
- * rearma en inglés, flotando sobre un mar que ondula cuando la palabra "suena".
+ * Escena de entrada: un saludo se deshace en una onda de sonido y se rearma en otro
+ * idioma, flotando sobre un mar que ondula cuando la palabra "suena".
  *
  * El movimiento se calcula en la tarjeta gráfica (vertex shader): por cuadro solo se
  * mandan unos cuantos números, así que corre bien en laptops sin gráficos dedicados.
@@ -10,9 +10,9 @@ import {
   Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PMREMGenerator, Scene, SphereGeometry,
   Vector2, Vector3, WebGLRenderer, DirectionalLight, type Texture, Plane, Raycaster,
 } from 'three';
+import type { Greeting } from '../data/greetings';
 import { loadFont, wordShape, type WordShape } from './words';
 
-export interface Pair { es: string; en: string }
 export interface VoiceScene {
   /** Manda una onda por el mar, como si la palabra sonara. */
   pulse(): void;
@@ -20,13 +20,12 @@ export interface VoiceScene {
 }
 
 const BEADS = 2600;
-const HOLD_ES = 1.5;
-const HOLD_EN = 2.8;
-const MORPH = 1.9;
+const HOLD = 2.1;
+const MORPH = 1.8;
 
 const THEMES = {
-  light: { fog: '#e8c8ec', es: '#9a4fd0', en: '#e58ad9', sea: '#c79ae0', env: 1.15, key: 1.6 },
-  dark: { fog: '#1a0a2c', es: '#a66bff', en: '#f0a9ec', sea: '#4a1f7a', env: 0.95, key: 1.3 },
+  light: { fog: '#e8c8ec', a: '#9a4fd0', b: '#e58ad9', sea: '#c79ae0', env: 1.15, key: 1.6 },
+  dark: { fog: '#1a0a2c', a: '#a66bff', b: '#f0a9ec', sea: '#4a1f7a', env: 0.95, key: 1.3 },
 };
 
 const MORPH_VERTEX = /* glsl */ `
@@ -124,9 +123,9 @@ function studioLight(renderer: WebGLRenderer): Texture {
 }
 
 /** `container` es donde va el lienzo; su elemento padre marca la zona libre para la palabra. */
-export async function createVoiceScene(container: HTMLElement, pairs: Pair[], opts: {
+export async function createVoiceScene(container: HTMLElement, greetings: Greeting[], opts: {
   still: boolean;
-  onWord(pair: Pair, language: 'es' | 'en'): void;
+  onWord(greeting: Greeting): void;
 }): Promise<VoiceScene> {
   await loadFont();
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -143,11 +142,11 @@ export async function createVoiceScene(container: HTMLElement, pairs: Pair[], op
   const camera = new PerspectiveCamera(32, 1, 0.1, 60);
 
   // --- La palabra
-  const colorEs = new Color();
-  const colorEn = new Color();
+  const colorA = new Color();
+  const colorB = new Color();
   const word: Record<'uT' | 'uTime' | 'uFrom' | 'uTo' | 'uPush', { value: number }> & Uniforms = {
     uT: { value: 0 }, uTime: { value: 0 }, uFrom: { value: 1 }, uTo: { value: 1 }, uPush: { value: 0 },
-    uPointer: { value: new Vector3(99, 99, 0) }, uColorA: { value: colorEs }, uColorB: { value: colorEn },
+    uPointer: { value: new Vector3(99, 99, 0) }, uColorA: { value: colorA }, uColorB: { value: colorB },
   };
   const beadBase = new SphereGeometry(1, 14, 10);
   const beads = instanced(beadBase, BEADS);
@@ -175,7 +174,7 @@ export async function createVoiceScene(container: HTMLElement, pairs: Pair[], op
   const seaGeo = instanced(seaBase, COLS * ROWS);
   seaGeo.setAttribute('aPlace', new InstancedBufferAttribute(places, 2));
   const seaColor = new Color();
-  const seaUniforms = { uTime: word.uTime, uPulse: { value: 9 }, uColorA: { value: seaColor }, uColorB: { value: colorEn } };
+  const seaUniforms = { uTime: word.uTime, uPulse: { value: 9 }, uColorA: { value: seaColor }, uColorB: { value: colorB } };
   const seaMat = beadMaterial(SEA_VERTEX, SEA_BEGIN, seaUniforms);
   const sea = new Mesh(seaGeo, seaMat);
   sea.frustumCulled = false;
@@ -186,8 +185,8 @@ export async function createVoiceScene(container: HTMLElement, pairs: Pair[], op
   const darkQuery = matchMedia('(prefers-color-scheme: dark)');
   const applyTheme = () => {
     const theme = darkQuery.matches ? THEMES.dark : THEMES.light;
-    colorEs.set(theme.es);
-    colorEn.set(theme.en);
+    colorA.set(theme.a);
+    colorB.set(theme.b);
     seaColor.set(theme.sea);
     scene.fog = new Fog(theme.fog, 5.5, 11.5);
     scene.environmentIntensity = theme.env;
@@ -195,37 +194,43 @@ export async function createVoiceScene(container: HTMLElement, pairs: Pair[], op
     if (opts.still) render();
   };
 
-  // --- Secuencia: español, onda, inglés, onda, siguiente
-  const shapes = pairs.map((p) => ({ es: wordShape(p.es, BEADS), en: wordShape(p.en, BEADS) }));
+  // --- Secuencia: saludo, onda, siguiente saludo. Cada forma se calcula al necesitarla.
+  const cache = new Map<number, WordShape>();
+  const shape = (i: number) => {
+    const k = i % greetings.length;
+    if (!cache.has(k)) cache.set(k, wordShape(greetings[k].word, BEADS));
+    return cache.get(k)!;
+  };
   let index = 0;
-  let language: 'es' | 'en' = 'es';
   let fits = { width: 3 };
   let elapsed = 0;
   let morphing = false;
-  let current: WordShape = shapes[0].es;
-  let target: WordShape = shapes[0].en;
+  let current = shape(0);
+  let target = shape(1);
   const fit = (s: WordShape) => Math.min(1.5, fits.width / s.width);
 
-  function setShapes(a: WordShape, b: WordShape, colorA: Color, colorB: Color) {
+  function setShapes(a: WordShape, b: WordShape, tintA: Color, tintB: Color) {
     current = a; target = b;
     from.copyArray(a.data); from.needsUpdate = true;
     to.copyArray(b.data); to.needsUpdate = true;
-    word.uColorA.value = colorA;
-    word.uColorB.value = colorB;
+    word.uColorA.value = tintA;
+    word.uColorB.value = tintB;
     word.uFrom.value = fit(a);
     word.uTo.value = fit(b);
     word.uT.value = 0;
   }
-  const prepare = () => (language === 'es'
-    ? setShapes(shapes[index].es, shapes[index].en, colorEs, colorEn)
-    : setShapes(shapes[index].en, shapes[(index + 1) % pairs.length].es, colorEn, colorEs));
+  const prepare = () => {
+    const [a, b] = index % 2 ? [colorB, colorA] : [colorA, colorB];
+    setShapes(shape(index), shape(index + 1), a, b);
+  };
 
   function endMorph() {
     morphing = false;
     elapsed = 0;
-    if (language === 'es') { language = 'en'; pulse(); } else { language = 'es'; index = (index + 1) % pairs.length; }
+    index = (index + 1) % greetings.length;
     prepare();
-    opts.onWord(pairs[index], language);
+    pulse();
+    opts.onWord(greetings[index]);
   }
   const pulse = () => { seaUniforms.uPulse.value = 0; };
 
@@ -282,7 +287,7 @@ export async function createVoiceScene(container: HTMLElement, pairs: Pair[], op
     if (morphing) {
       word.uT.value = Math.min(1, elapsed / MORPH);
       if (elapsed >= MORPH) endMorph();
-    } else if (elapsed > (language === 'es' ? HOLD_ES : HOLD_EN)) { morphing = true; elapsed = 0; }
+    } else if (elapsed > HOLD) { morphing = true; elapsed = 0; }
 
     tilt.lerp(pointer, 1 - Math.exp(-dt * 3));
     wordGroup.rotation.set(-tilt.y * 0.12, tilt.x * 0.3 + Math.sin(word.uTime.value * 0.5) * 0.06, 0);
@@ -307,11 +312,11 @@ export async function createVoiceScene(container: HTMLElement, pairs: Pair[], op
   const play = () => { cancelAnimationFrame(frame); last = performance.now(); frame = requestAnimationFrame(loop); };
   const onVisibility = () => (document.hidden ? cancelAnimationFrame(frame) : play());
 
-  if (opts.still) language = 'en';
+  if (opts.still) index = 1;
   prepare();
   applyTheme();
   resize();
-  opts.onWord(pairs[0], language);
+  opts.onWord(greetings[index]);
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   darkQuery.addEventListener('change', applyTheme);

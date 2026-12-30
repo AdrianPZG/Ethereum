@@ -7,7 +7,8 @@ export interface WordShape {
 }
 
 const FONT = '"Gabarito Variable"';
-export const loadFont = () => document.fonts.load(`800 200px ${FONT}`, 'hola ñóéáíú');
+/** Los alfabetos que Gabarito no tiene usan la fuente del sistema. */
+export const loadFont = () => document.fonts.load(`800 200px ${FONT}`, 'hola áéíóúñ');
 
 export function wordShape(word: string, count: number): WordShape {
   const canvas = document.createElement('canvas');

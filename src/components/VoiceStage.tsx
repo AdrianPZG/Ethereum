@@ -1,28 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { canSpeak, speak } from '../lib/speech';
-import type { Pair, VoiceScene } from '../three/voiceScene';
-
-const PAIRS: Pair[] = [
-  { es: 'hola', en: 'hello' },
-  { es: 'voz', en: 'voice' },
-  { es: 'amigo', en: 'friend' },
-  { es: 'sueño', en: 'dream' },
-  { es: 'viaje', en: 'trip' },
-  { es: 'mundo', en: 'world' },
-];
+import { GREETINGS } from '../data/greetings';
+import type { VoiceScene } from '../three/voiceScene';
 
 /** La escena 3D de la entrada. three.js se descarga aparte para no retrasar el formulario. */
 export function VoiceStage() {
   const box = useRef<HTMLDivElement>(null);
   const scene = useRef<VoiceScene | null>(null);
-  const [pair, setPair] = useState(PAIRS[0]);
+  const [greeting, setGreeting] = useState(GREETINGS[0]);
   const [state, setState] = useState<'loading' | 'ready' | 'flat'>('loading');
 
   useEffect(() => {
     let gone = false;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     import('../three/voiceScene')
-      .then(({ createVoiceScene }) => createVoiceScene(box.current!, PAIRS, { still, onWord: (p) => !gone && setPair(p) }))
+      .then(({ createVoiceScene }) => createVoiceScene(box.current!, GREETINGS, { still, onWord: (g) => !gone && setGreeting(g) }))
       .then((s) => {
         if (gone) { s.dispose(); return; }
         scene.current = s;
@@ -34,15 +26,15 @@ export function VoiceStage() {
 
   const hear = () => {
     scene.current?.pulse();
-    void speak(pair.en, { lang: 'en-US', female: true, rate: 0.9 });
+    void speak(greeting.word, { lang: greeting.lang, female: true, rate: 0.9 });
   };
 
   return (
     <div className={`voice-stage is-${state}`}>
       <div className="voice-canvas" ref={box} aria-hidden="true" />
-      {state === 'flat' && <p className="voice-flat" aria-hidden="true">{pair.es}<br /><b>{pair.en}</b></p>}
+      {state === 'flat' && <p className="voice-flat" aria-hidden="true">{greeting.word}</p>}
       {state !== 'loading' && canSpeak && (
-        <button className="hear" onClick={hear}>Oír <b lang="en">{pair.en}</b></button>
+        <button className="hear" onClick={hear}>Oír <b lang={greeting.lang}>{greeting.word}</b></button>
       )}
     </div>
   );
