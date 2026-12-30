@@ -27,7 +27,7 @@
     --bg: #0b0512;
     --surface: #130a1d;
     --air: #1d112b;
-    --line: #352347;
+    --line: #46305e;
     --ink: #f7f2fb;
     --soft: #b3a4c4;
     --primary: #e6b3f5;
@@ -80,7 +80,7 @@ input, select { min-height: 48px; width: 100%; padding: 0 0.9rem; border: 1px so
 .is-ready .voice-canvas { opacity: 1; }
 .voice-flat { position: absolute; inset: 0; display: grid; place-content: center; font: 750 clamp(3rem, 9vw, 7rem)/1 var(--display); color: var(--soft); }
 .voice-flat b { color: var(--link); }
-.greeting { position: absolute; left: 0; right: 0; bottom: 1.75rem; display: flex; justify-content: center; align-items: center; gap: 1rem; min-height: 44px; }
+.greeting { position: absolute; left: 50%; bottom: 1.75rem; transform: translateX(-50%); display: flex; padding: 0 1.25rem; border-radius: 22px; background: var(--surface); white-space: nowrap; align-items: center; gap: 1rem; min-height: 44px; }
 .entry-form { position: relative; align-self: center; display: grid; gap: 1.4rem; margin: 1.5rem 2.5rem 1.5rem 0; padding: 2.5rem; border: 1px solid var(--line); border-radius: 24px; background: color-mix(in srgb, var(--surface) 90%, transparent); }
 .entry-form h1 { font-size: 2.1rem; }
 .entry-form .btn { width: 100%; }
