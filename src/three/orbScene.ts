@@ -46,20 +46,15 @@ function body(id: TutorId): { base: Float32Array; dir: Float32Array } {
     let p: [number, number, number];
     let d: [number, number, number];
     if (id === 'oliver') {
-      // Tres anillos cruzados, ordenados como un instrumento.
-      const ring = i % 3;
-      const lane = Math.floor(i / 3) % 5;
-      const u = (Math.floor(i / 15) / (COUNT / 15)) * Math.PI * 2 + lane * 0.031;
-      const v = (lane / 5) * Math.PI * 2;
-      const c = [Math.cos(u), Math.sin(u), 0];
-      const n = [Math.cos(u) * Math.cos(v), Math.sin(u) * Math.cos(v), Math.sin(v)];
-      const size = 1.06 - ring * 0.2;
-      const turn = (q: number[]): [number, number, number] =>
-        ring === 0 ? [q[0], q[1] * 0.42 - q[2] * 0.91, q[1] * 0.91 + q[2] * 0.42]
-          : ring === 1 ? [q[2], q[0] * 0.8 + q[1] * 0.6, q[1] * 0.8 - q[0] * 0.6]
-            : [q[0], q[1], q[2]];
-      p = turn(c.map((x, k) => x * size + n[k] * 0.075));
-      d = turn(n);
+      // Discos apilados: filas exactas, como quien habla pausado.
+      const rows = 17;
+      const row = i % rows;
+      const y = ((row + 0.5) / rows) * 2 - 1;
+      const s = Math.sqrt(1 - y * y);
+      const perRow = Math.ceil(COUNT / rows);
+      const angle = (Math.floor(i / rows) / perRow) * Math.PI * 2;
+      d = [Math.cos(angle) * s, y, Math.sin(angle) * s];
+      p = [d[0] * 0.98, d[1] * 0.98, d[2] * 0.98];
     } else {
       const y = 1 - (2 * (i + 0.5)) / COUNT;
       const s = Math.sqrt(1 - y * y);
