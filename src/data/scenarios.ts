@@ -58,7 +58,7 @@ export const SCENARIOS: Scenario[] = [
     bye: p("Good question. Come on, I'll show you around.", 'Buena pregunta. Ven, te enseño el lugar.'),
   },
   {
-    id: 'interview-basic', topic: 'interview', band: 'basic', scene: 'office', title: 'Preséntate en una entrevista',
+    id: 'interview-basic', topic: 'interview', band: 'basic', scene: 'mic', title: 'Preséntate en una entrevista',
     phrases: [p('Thank you for your time.', 'Gracias por su tiempo.'), p('I am a hard worker.', 'Soy una persona trabajadora.'), p('I want to learn.', 'Quiero aprender.')],
     turns: [
       t('Good morning. Please, tell me your name.', 'Buenos días. Por favor, dime tu nombre.', 'Saluda y di tu nombre completo', '', 'Good morning. My name is Adrian Perez.'),
@@ -92,7 +92,7 @@ export const SCENARIOS: Scenario[] = [
     bye: p("Got it. I'll take care of that. Good work!", 'Anotado. Yo me encargo. ¡Buen trabajo!'),
   },
   {
-    id: 'interview-middle', topic: 'interview', band: 'middle', scene: 'office', title: 'Habla de tu experiencia',
+    id: 'interview-middle', topic: 'interview', band: 'middle', scene: 'mic', title: 'Habla de tu experiencia',
     phrases: [p("I've worked on several projects.", 'He trabajado en varios proyectos.'), p('I learned how to solve problems.', 'Aprendí a resolver problemas.'), p('I work well under pressure.', 'Trabajo bien bajo presión.')],
     turns: [
       t('Thanks for coming in. Could you tell me a bit about yourself?', 'Gracias por venir. ¿Me cuentas un poco sobre ti?', 'Habla de tus estudios y tu trabajo', 'am i\'m study studying work working student experience degree have', "I'm studying computer science, and I work as a data analysis intern."),
@@ -148,7 +148,7 @@ export const SCENARIOS: Scenario[] = [
     bye: p("All right, you've got two weeks. Let's see how it goes.", 'Muy bien, tienes dos semanas. Veamos cómo sale.'),
   },
   {
-    id: 'interview-high', topic: 'interview', band: 'high', scene: 'office', title: 'Negocia una oferta',
+    id: 'interview-high', topic: 'interview', band: 'high', scene: 'mic', title: 'Negocia una oferta',
     phrases: [p("I'm thrilled about the offer.", 'Me emociona mucho la oferta.'), p('Is there any room for negotiation?', '¿Hay margen para negociar?'), p("I'd like to think it over.", 'Me gustaría pensarlo.')],
     turns: [
       t("We'd love to have you on board. What do you make of the offer?", 'Nos encantaría tenerte con nosotros. ¿Qué te parece la oferta?', 'Agradece y abre la negociación', 'thank thanks offer thrilled excited however but salary would appreciate', "Thank you, I'm thrilled about it. That said, I was hoping to discuss the salary."),

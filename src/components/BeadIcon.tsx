@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export type SceneId = 'cafe' | 'office' | 'call' | 'airport' | 'park' | 'livingroom';
+export type SceneId = 'cafe' | 'office' | 'call' | 'airport' | 'park' | 'livingroom' | 'mic';
 
 /** Siluetas en un cuadro de 100 por 100. La regla evenodd deja huecos donde se enciman. */
 const SHAPES: Record<SceneId, string> = {
@@ -8,7 +8,8 @@ const SHAPES: Record<SceneId, string> = {
   office: 'M34 28v-6a10 10 0 0 1 10-10h12a10 10 0 0 1 10 10v6h16a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z M43 28h14v-7H43z M10 52h32v7h16v-7h32v-6H10z',
   call: 'M10 40h10v20H10z M27 26h10v48H27z M44 10h10v80H44z M61 30h10v40H61z M78 42h10v16H78z',
   airport: 'M45 12a6 6 0 0 1 12 0v26l36 22v11L57 60v18l11 8v8l-17-5-17 5v-8l11-8V60L9 71V60l36-22z',
-  park: 'M50 6a24 24 0 0 1 23 30a19 19 0 0 1-7 36H56v22H44V72H34a19 19 0 0 1-7-36A24 24 0 0 1 50 6z',
+  park: 'M14 10h44a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H32L18 61V48h-4a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z M74 36h12a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-4v14L67 74H46a8 8 0 0 1-8-8v-9h24a12 12 0 0 0 12-12z',
+  mic: 'M50 6a15 15 0 0 1 15 15v26a15 15 0 0 1-30 0V21A15 15 0 0 1 50 6z M20 44h8a22 22 0 0 0 44 0h8a30 30 0 0 1-26 30v10h14v8H32v-8h14V74A30 30 0 0 1 20 44z',
   livingroom: 'M12 16h76a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z M40 30v30l26-15z M30 80h40v8H30z',
 };
 
