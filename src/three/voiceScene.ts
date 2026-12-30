@@ -198,7 +198,7 @@ export async function createVoiceScene(container: HTMLElement, greetings: Greeti
   const cache = new Map<number, WordShape>();
   const shape = (i: number) => {
     const k = i % greetings.length;
-    if (!cache.has(k)) cache.set(k, wordShape(greetings[k].word, BEADS));
+    if (!cache.has(k)) cache.set(k, wordShape(greetings[k].word, BEADS, greetings[k].rtl));
     return cache.get(k)!;
   };
   let index = 0;

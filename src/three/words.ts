@@ -1,7 +1,7 @@
 /** Convierte una palabra en posiciones de esferas, leyendo los píxeles de sus letras. */
 
 export interface WordShape {
-  /** x, y, z y radio de cada esfera, ordenadas de izquierda a derecha. */
+  /** x, y, z y radio de cada esfera, en el orden en que se lee la palabra. */
   data: Float32Array;
   width: number;
 }
@@ -10,7 +10,8 @@ const FONT = '"Gabarito Variable"';
 /** Los alfabetos que Gabarito no tiene usan la fuente del sistema. */
 export const loadFont = () => document.fonts.load(`800 200px ${FONT}`, 'hola áéíóúñ');
 
-export function wordShape(word: string, count: number): WordShape {
+/** `rtl`: en árabe la palabra se deshace de derecha a izquierda, como se lee. */
+export function wordShape(word: string, count: number, rtl = false): WordShape {
   const canvas = document.createElement('canvas');
   const size = 200;
   let ctx = canvas.getContext('2d', { willReadFrequently: true })!;
@@ -44,7 +45,7 @@ export function wordShape(word: string, count: number): WordShape {
     if (sample(mid).length * 2 > count) low = mid; else high = mid;
   }
   const step = high;
-  const points = sample(step).sort((a, b) => a[0] - b[0]);
+  const points = sample(step).sort((a, b) => (rtl ? b[0] - a[0] : a[0] - b[0]));
 
   const unit = 1 / size;
   const radius = step * unit * 0.56;
