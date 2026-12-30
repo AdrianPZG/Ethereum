@@ -33,6 +33,7 @@ npm run build    revisa los tipos y genera la versión final en dist
 | `src/lib/match.ts` | Comparar lo que dijiste con lo esperado, palabra por palabra |
 | `src/lib/correct.ts` | Reglas de corrección, cada una con su explicación |
 | `src/lib/placement.ts` | Prueba de nivel adaptativa |
+| `src/lib/auth.ts` | Cuentas: Google y teléfono. Cómo conectarlo: [docs/login.md](docs/login.md) |
 | `src/lib/store.ts` | Lo que se guarda, incluido el registro de cada intento |
 | `src/data/scenarios.ts` | Conversaciones. Para agregar una, copia otra y cambia los textos |
 | `src/data/placement.ts` | Preguntas de la prueba de nivel |

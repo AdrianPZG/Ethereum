@@ -19,7 +19,7 @@ Hablar es el centro. Todo lo demás (vocabulario, gramática, juegos) sirve para
 - El reconocedor del navegador entrega texto, no sonidos. A veces "arregla" una palabra mal pronunciada, y entonces la app no se entera. Se resuelve en la etapa 3.
 - El corrector tiene unas 25 reglas. Que no marque nada no significa que la frase sea perfecta.
 - Las conversaciones siguen un guion: tú respondes libre, pero el tutor no reacciona a tus detalles. Se resuelve en la etapa 2.
-- El avance vive en un solo navegador.
+- El avance vive en un solo navegador, aunque entres con tu cuenta.
 
 ## Etapas
 
@@ -29,7 +29,7 @@ Hablar es el centro. Todo lo demás (vocabulario, gramática, juegos) sirve para
 - [ ] **4. Vocabulario visual.** Las palabras más usadas, con imagen, sonido y frase, y repaso espaciado.
 - [ ] **5. Gramática y juegos.** Ordenar y completar frases en voz alta. Cada tema se abre a partir de tus propios errores.
 - [ ] **6. Modelo del alumno.** Machine learning que estime qué estás por olvidar y elija la práctica de hoy.
-- [ ] **7. Cuentas y nube.** Avance entre dispositivos.
+- [ ] **7. Cuentas y nube.** Ya se entra con Google o SMS y cada cuenta tiene su avance. Falta sincronizarlo entre dispositivos.
 
 ## Ideas para hacerla más interactiva
 
