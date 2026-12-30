@@ -11,6 +11,7 @@ import {
   Vector2, Vector3, WebGLRenderer, DirectionalLight, type Texture, Plane, Raycaster,
 } from 'three';
 import type { Greeting } from '../data/greetings';
+import { createRibbons } from './ribbons';
 import { loadFont, wordShape, type WordShape } from './words';
 
 export interface VoiceScene {
@@ -141,6 +142,9 @@ export async function createVoiceScene(container: HTMLElement, greetings: Greeti
   scene.add(key);
   const camera = new PerspectiveCamera(32, 1, 0.1, 60);
 
+  const ribbons = createRibbons();
+  scene.add(ribbons.mesh);
+
   // --- La palabra
   const colorA = new Color();
   const colorB = new Color();
@@ -189,6 +193,7 @@ export async function createVoiceScene(container: HTMLElement, greetings: Greeti
     colorB.set(theme.b);
     seaColor.set(theme.sea);
     scene.fog = new Fog(theme.fog, 5.5, 11.5);
+    ribbons.theme(darkQuery.matches);
     scene.environmentIntensity = theme.env;
     key.intensity = theme.key;
     if (opts.still) render();
@@ -259,6 +264,8 @@ export async function createVoiceScene(container: HTMLElement, greetings: Greeti
     camera.lookAt(0, -0.12, 0);
     // El lienzo pasa por detrás del formulario; la palabra se centra solo en la parte libre.
     const free = container.parentElement!.clientWidth;
+    ribbons.resize(w, h);
+    ribbons.focus.set(free / w / 2, 0.62);
     camera.setViewOffset(w, h, (w - free) / 2, 0, w, h);
     camera.updateProjectionMatrix();
     const visible = (2 * Math.tan((camera.fov * Math.PI) / 360) * distance * free) / h;
@@ -283,6 +290,7 @@ export async function createVoiceScene(container: HTMLElement, greetings: Greeti
     elapsed += dt;
     word.uTime.value += dt;
     seaUniforms.uPulse.value += dt;
+    ribbons.time.value += dt;
 
     if (morphing) {
       word.uT.value = Math.min(1, elapsed / MORPH);
@@ -335,6 +343,7 @@ export async function createVoiceScene(container: HTMLElement, greetings: Greeti
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', onVisibility);
       [beads, beadBase, seaGeo, seaBase, beadMat, seaMat, environment].forEach((x) => x.dispose());
+      ribbons.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },
