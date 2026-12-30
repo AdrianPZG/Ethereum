@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Avatar, type Mood } from '../components/Avatar';
-import { Scene } from '../components/Scene';
 import { SpeakInput } from '../components/SpeakInput';
+import { type Mood, TutorOrb } from '../components/TutorOrb';
 import type { Level } from '../data/levels';
 import type { Phrase, Scenario } from '../data/scenarios';
 import type { Tutor } from '../data/tutors';
@@ -102,8 +101,8 @@ export function Session({ scenario, tutor, level, onExit, onSave }: {
 
   const stage = (
     <div className="stage">
-      <Scene id={scenario.scene} />
-      <Avatar id={tutor.id} mood={mood} title={tutor.name} />
+      <TutorOrb id={tutor.id} mood={mood} title={tutor.name} ribbons />
+      <p className="stage-name">{tutor.name}{mood === 'speaking' ? ' está hablando' : mood === 'listening' ? ' te escucha' : ''}</p>
     </div>
   );
 
