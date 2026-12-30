@@ -14,6 +14,10 @@ Hablar es el centro. Todo lo demás (vocabulario, gramática, juegos) sirve para
 
 **Registrar desde el primer día.** Cada palabra dicha y cada error se guarda con el mismo formato. Sin esos datos no habría nada con qué entrenar después.
 
+**El 3D explica la app.** En la entrada, una palabra en español se vuelve onda de sonido y se rearma en inglés. El color también dice algo: azul es español, amarillo es inglés. Si una animación no ayuda a entender qué pasa, sobra.
+
+**Que corra en cualquier laptop.** El movimiento se calcula en la tarjeta gráfica, la escena baja su resolución si va lenta, se detiene al cambiar de pestaña y queda fija para quien pidió menos movimiento en su sistema.
+
 ## Límites conocidos
 
 - El reconocedor del navegador entrega texto, no sonidos. A veces "arregla" una palabra mal pronunciada, y entonces la app no se entera. Se resuelve en la etapa 3.
