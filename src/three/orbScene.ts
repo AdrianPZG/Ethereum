@@ -30,7 +30,7 @@ const BEGIN = /* glsl */ `
   float voice = sin(aBase.y * 9.0 - uTime * 10.0) * 0.5 + sin(aBase.x * 7.0 + uTime * 7.0) * 0.3 + sin(aBase.z * 11.0 - uTime * 8.0) * 0.3;
   float inward = sin(length(aBase.xy) * 11.0 + uTime * 5.0) * 0.045 - 0.1;
   float burst = sin(clamp(uHappy, 0.0, 1.0) * 3.14159);
-  float push = breath + voice * uSpeak * 0.2 + inward * uListen + burst * (0.16 + aRand * 0.35);
+  float push = breath + voice * uSpeak * 0.2 + inward * uListen + burst * (0.06 + aRand * 0.16);
   vec3 center = aBase + aDir * push;
   float r = 0.034 * (0.8 + aRand * 0.4) * (1.0 + uSpeak * max(voice, 0.0) * 0.5 - uListen * 0.12);
   vMix = clamp(0.16 + aBase.y * 0.22 + uSpeak * max(voice, 0.0) * 0.9 + uListen * 0.45 + burst * 0.8, 0.0, 1.0);
@@ -124,10 +124,10 @@ export function createOrbScene(container: HTMLElement, id: TutorId, opts: { stil
     renderer.setSize(w, h);
     camera.aspect = w / h;
     // Cabe completa aunque el espacio sea más alto que ancho.
-    camera.position.z = 5.6 / Math.min(1, camera.aspect);
+    camera.position.z = 6.2 / Math.min(1, camera.aspect);
     // En el inicio la voz va a la derecha del texto, o arriba si la pantalla es angosta.
     const [x, y] = !opts.hero ? [0.5, 0.5] : w > 800 ? [0.73, 0.5] : [0.5, 0.29];
-    if (opts.hero && w <= 800) camera.position.z = 11;
+    if (opts.hero && w <= 800) camera.position.z = 12;
     camera.setViewOffset(w, h, (0.5 - x) * w, (0.5 - y) * h, w, h);
     camera.updateProjectionMatrix();
     ribbons?.focus.set(x, 1 - y);
