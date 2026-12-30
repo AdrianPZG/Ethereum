@@ -1,4 +1,4 @@
-import type { SceneId } from '../components/Scene';
+import type { SceneId } from '../components/BeadIcon';
 import { bandOf, type Band, type Level } from './levels';
 import type { GoalId, Topic } from './goals';
 
