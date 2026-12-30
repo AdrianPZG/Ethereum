@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/gabarito": "^6.0.0",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "firebase": "^13.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
