@@ -25,8 +25,8 @@ const HOLD_EN = 2.8;
 const MORPH = 1.9;
 
 const THEMES = {
-  light: { fog: '#c9d3ff', es: '#3347e8', en: '#ffb915', sea: '#8f9ffb', env: 1.15, key: 1.6 },
-  dark: { fog: '#2d2380', es: '#8f9dff', en: '#ffc83d', sea: '#5546dc', env: 0.95, key: 1.3 },
+  light: { fog: '#c9d3ff', es: '#9a4fd0', en: '#e58ad9', sea: '#8f9ffb', env: 1.15, key: 1.6 },
+  dark: { fog: '#2d2380', es: '#a66bff', en: '#f0a9ec', sea: '#5546dc', env: 0.95, key: 1.3 },
 };
 
 const MORPH_VERTEX = /* glsl */ `
