@@ -1,4 +1,4 @@
-import { Scene } from '../components/Scene';
+import { ScenarioTile } from '../components/ScenarioTile';
 import { TutorOrb } from '../components/TutorOrb';
 import { GOALS } from '../data/goals';
 import { LEVEL_INFO } from '../data/levels';
@@ -69,13 +69,8 @@ export function Home({ saved, contact, onStart, onReset, onLeave }: {
 
       <section>
         <h2>Conversaciones de tu nivel</h2>
-        <div className="scenes">
-          {scenarios.map((s) => (
-            <button key={s.id} className="scene-card" onClick={() => onStart(s)}>
-              <Scene id={s.scene} /><strong>{s.title}</strong>
-              {saved.completed.includes(s.id) && <span>Completada</span>}
-            </button>
-          ))}
+        <div className="tiles">
+          {scenarios.map((s) => <ScenarioTile key={s.id} scenario={s} done={saved.completed.includes(s.id)} onStart={() => onStart(s)} />)}
         </div>
       </section>
 
