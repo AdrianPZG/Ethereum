@@ -81,7 +81,7 @@ input, select { min-height: 48px; width: 100%; padding: 0 0.9rem; border: 1px so
 .voice-flat { position: absolute; inset: 0; display: grid; place-content: center; font: 750 clamp(3rem, 9vw, 7rem)/1 var(--display); color: var(--soft); }
 .voice-flat b { color: var(--link); }
 .greeting { position: absolute; left: 0; right: 0; bottom: 1.75rem; display: flex; justify-content: center; align-items: center; gap: 1rem; min-height: 44px; }
-.entry-form { position: relative; align-self: center; display: grid; gap: 1.4rem; margin: 1.5rem; padding: 2.25rem; border-radius: 24px; background: var(--surface); }
+.entry-form { position: relative; align-self: center; display: grid; gap: 1.4rem; margin: 1.5rem 2.5rem 1.5rem 0; padding: 2.5rem; border: 1px solid var(--line); border-radius: 24px; background: color-mix(in srgb, var(--surface) 90%, transparent); }
 .entry-form h1 { font-size: 2.1rem; }
 .entry-form .btn { width: 100%; }
 
@@ -188,7 +188,7 @@ progress::-moz-progress-bar { background: var(--accent); }
   .onboard-stage { height: 200px; } .onboard-stage .avatar { width: 170px; }
   .onboard-body, .panel { align-self: start; }
   .entry { grid-template-columns: 1fr; grid-template-rows: 40svh auto; background: linear-gradient(var(--sky-top) 8svh, var(--sky-low) 30svh); }
-  .entry-form { position: relative; align-self: start; margin: 0; padding: 1.75rem 1.25rem 2.5rem; border-radius: 24px 24px 0 0; min-height: 60svh; align-content: start; }
+  .entry-form { position: relative; align-self: start; margin: 0; padding: 1.75rem 1.25rem 2.5rem; border-width: 1px 0 0; border-radius: 24px 24px 0 0; background: var(--surface); min-height: 60svh; align-content: start; }
   .entry-form h1 { font-size: 1.75rem; }
   .voice-canvas { inset: 0 0 -28px; }
   .greeting { bottom: 0.6rem; }
