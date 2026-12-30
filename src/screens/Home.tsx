@@ -12,7 +12,9 @@ import { currentStreak, dayKey, weekOf } from '../lib/streak';
 const DAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const DAY_NAMES = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 
-export function Home({ saved, onStart, onReset }: { saved: Saved; onStart(s: Scenario): void; onReset(): void }) {
+export function Home({ saved, contact, onStart, onReset, onLeave }: {
+  saved: Saved; contact: string | null; onStart(s: Scenario): void; onReset(): void; onLeave(): void;
+}) {
   const profile = saved.profile!;
   const tutor = tutorById(profile.tutor);
   const scenarios = scenariosFor(profile.level, profile.goal);
@@ -77,6 +79,11 @@ export function Home({ saved, onStart, onReset }: { saved: Saved; onStart(s: Sce
           ))}
         </div>
       </section>
+
+      <footer className="account">
+        <p>{contact ? `Entraste como ${contact}. Tu avance se guarda en este navegador.` : 'Estás probando sin cuenta.'}</p>
+        <button className="link" onClick={onLeave}>{contact ? 'Cerrar sesión' : 'Ir a la entrada'}</button>
+      </footer>
     </main>
   );
 }

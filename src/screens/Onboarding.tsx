@@ -11,7 +11,7 @@ import type { Profile } from '../lib/store';
 type Step = 'goal' | 'start' | 'test' | 'tutor';
 const BANK = canSpeak ? PLACEMENT_ITEMS : PLACEMENT_ITEMS.filter((i) => !i.listen);
 
-export function Onboarding({ onDone }: { onDone(profile: Profile): void }) {
+export function Onboarding({ firstName, onDone }: { firstName: string; onDone(profile: Profile): void }) {
   const [step, setStep] = useState<Step>('goal');
   const [goal, setGoal] = useState<GoalId | null>(null);
   const [note, setNote] = useState('');
@@ -30,7 +30,7 @@ export function Onboarding({ onDone }: { onDone(profile: Profile): void }) {
     );
   }
   if (step === 'test') return <Test onDone={(l) => { setLevel(l); setStep('tutor'); }} />;
-  return <ChooseTutor level={level} onDone={(tutor, name) => onDone({ name, tutor, level, goal: goal!, goalNote: note.trim() })} />;
+  return <ChooseTutor level={level} firstName={firstName} onDone={(tutor, name) => onDone({ name, tutor, level, goal: goal!, goalNote: note.trim() })} />;
 }
 
 function Shell({ tutor, title, speaking, children }: { tutor: TutorId; title: string; speaking?: boolean; children: React.ReactNode }) {
@@ -94,9 +94,9 @@ function Test({ onDone }: { onDone(level: Level): void }) {
   );
 }
 
-function ChooseTutor({ level, onDone }: { level: Level; onDone(tutor: TutorId, name: string): void }) {
+function ChooseTutor({ level, firstName, onDone }: { level: Level; firstName: string; onDone(tutor: TutorId, name: string): void }) {
   const [tutor, setTutor] = useState<TutorId>('maya');
-  const [name, setName] = useState('');
+  const [name, setName] = useState(firstName);
   const [talking, setTalking] = useState<TutorId | null>(null);
   const info = LEVEL_INFO[level];
 

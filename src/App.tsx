@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Scenario } from './data/scenarios';
 import { tutorById } from './data/tutors';
-import { type Account, authReady, type SignedIn, watchAccount } from './lib/auth';
+import { type Account, authReady, logOut, type SignedIn, watchAccount } from './lib/auth';
 import { useStore } from './lib/store';
 import { Home } from './screens/Home';
 import { Login } from './screens/Login';
@@ -26,15 +26,23 @@ export function App() {
   if (!account && !guest) return <Login onSignedIn={signedIn} onGuest={() => setGuest(true)} />;
   return <>
     {notice && <div className="notice" role="status"><p>{notice}</p><button className="link" onClick={() => setNotice('')}>Entendido</button></div>}
-    <Learn />
+    <Learn
+      key={account?.id ?? 'guest'}
+      account={account}
+      onLeave={async () => {
+        setNotice('');
+        if (account) await logOut();
+        setGuest(false);
+      }}
+    />
   </>;
 }
 
-function Learn() {
-  const { saved, setProfile, finishSession } = useStore();
+function Learn({ account, onLeave }: { account: Account | null; onLeave(): void }) {
+  const { saved, setProfile, finishSession } = useStore(account?.id ?? null);
   const [scenario, setScenario] = useState<Scenario | null>(null);
 
-  if (!saved.profile) return <Onboarding onDone={setProfile} />;
+  if (!saved.profile) return <Onboarding firstName={account?.name.split(' ')[0] ?? ''} onDone={setProfile} />;
   if (scenario) {
     return (
       <Session
@@ -46,5 +54,5 @@ function Learn() {
       />
     );
   }
-  return <Home saved={saved} onStart={setScenario} onReset={() => setProfile(null)} />;
+  return <Home saved={saved} contact={account?.contact ?? null} onStart={setScenario} onReset={() => setProfile(null)} onLeave={onLeave} />;
 }

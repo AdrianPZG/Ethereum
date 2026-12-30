@@ -25,30 +25,48 @@ export interface Saved {
   events: PracticeEvent[];
 }
 
-const KEY = 'ethereum';
+/** Donde se guardaba antes de que hubiera cuentas, y donde guarda quien prueba sin cuenta. */
+const GUEST_KEY = 'ethereum';
+export const keyFor = (accountId: string | null) => (accountId ? `${GUEST_KEY}:${accountId}` : GUEST_KEY);
 const MAX_EVENTS = 3000;
 const EMPTY: Saved = { version: 1, profile: null, days: [], secondsSpoken: 0, completed: [], events: [] };
 
-function load(): Saved {
+function read(storage: Storage, key: string): Saved | null {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    return raw?.version === 1 ? { ...EMPTY, ...raw } : EMPTY;
+    const raw = JSON.parse(storage.getItem(key) ?? 'null');
+    return raw?.version === 1 ? { ...EMPTY, ...raw } : null;
   } catch {
-    return EMPTY;
+    return null;
   }
+}
+
+/**
+ * Avance de una cuenta. La primera cuenta que entra en este navegador se queda con
+ * lo que ya se había practicado sin cuenta, para que nadie pierda su racha.
+ */
+export function load(accountId: string | null, storage: Storage = localStorage): Saved {
+  const own = read(storage, keyFor(accountId));
+  if (own || !accountId) return own ?? EMPTY;
+  const guest = read(storage, GUEST_KEY);
+  if (!guest) return EMPTY;
+  try {
+    storage.setItem(keyFor(accountId), JSON.stringify(guest));
+    storage.removeItem(GUEST_KEY);
+  } catch { /* sin espacio o en modo privado */ }
+  return guest;
 }
 
 export interface SessionResult { scenarioId: string; seconds: number; events: PracticeEvent[] }
 
-export function useStore() {
-  const [saved, setSaved] = useState(load);
+export function useStore(accountId: string | null) {
+  const [saved, setSaved] = useState(() => load(accountId));
   const update = useCallback((change: (s: Saved) => Saved) => {
     setSaved((current) => {
       const next = change(current);
-      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* sin espacio o en modo privado */ }
+      try { localStorage.setItem(keyFor(accountId), JSON.stringify(next)); } catch { /* sin espacio o en modo privado */ }
       return next;
     });
-  }, []);
+  }, [accountId]);
 
   return {
     saved,

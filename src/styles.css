@@ -159,3 +159,4 @@ progress::-moz-progress-bar { background: var(--yolk); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 .loading { display: grid; place-items: center; min-height: 100vh; }
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-top: 1rem; border-top: 2px solid var(--air); }
